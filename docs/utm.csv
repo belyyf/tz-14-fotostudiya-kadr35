@@ -1,0 +1,2 @@
+id,channel,placement,source,medium,campaign,content,page,url
+U-01,Instagram,ссылка в шапке профиля,instagram,social,newyear_shoot_2026,bio,index.html,https://<ваш-сайт>.vercel.app/index.html?utm_source=instagram&utm_medium=social&utm_campaign=newyear_shoot_2026&utm_content=bio

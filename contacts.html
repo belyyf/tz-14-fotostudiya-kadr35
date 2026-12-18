@@ -1,0 +1,31 @@
+<form id="lead-form" action="ВАШ_APPS_SCRIPT_URL" method="POST" target="submission-frame">
+  <label>Зал
+    <select name="hall" id="hall" required>
+      <option value="">Выберите зал</option>
+      <option value="loft">Лофт — 1800 ₽/ч</option>
+      <option value="cyclorama">Циклорама — 2200 ₽/ч</option>
+      <option value="newyear">Новогодний зал — 2500 ₽/ч</option>
+    </select>
+  </label>
+  <label>Дата <input name="date" id="date" type="date" required></label>
+  <label>Время начала <input name="time" id="time" type="time" required></label>
+  <label>Часов <input name="hours" id="hours" type="number" min="1" max="12" value="1" required></label>
+  <label>Имя <input name="name" required maxlength="200" autocomplete="off"></label>
+  <label>Телефон <input name="phone" type="tel" required maxlength="30" autocomplete="off"></label>
+  <label>Email <input name="email" type="email" required maxlength="200" autocomplete="off"></label>
+  <label><input type="checkbox" name="consent" required> Согласен с <a href="privacy.html">политикой</a></label>
+  <p>Итог: <strong id="total">0 ₽</strong></p>
+  <button type="submit" data-event="cta_click" data-button-name="form_submit" data-page-section="contacts">Забронировать</button>
+  <button type="reset">Новая заявка</button>
+  <p id="form-status" role="status"></p>
+
+  <input type="hidden" name="request_id" id="request_id">
+  <input type="hidden" name="utm_source" id="utm_source">
+  <input type="hidden" name="utm_medium" id="utm_medium">
+  <input type="hidden" name="utm_campaign" id="utm_campaign">
+  <input type="hidden" name="utm_content" id="utm_content">
+  <input type="hidden" name="total_price" id="total_price">
+</form>
+<iframe name="submission-frame" id="submission-frame" hidden></iframe>
+<script src="js/analytics.js" defer></script>
+<script src="js/main.js" defer></script>
