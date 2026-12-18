@@ -1,31 +1,127 @@
-<form id="lead-form" action="ВАШ_APPS_SCRIPT_URL" method="POST" target="submission-frame">
-  <label>Зал
-    <select name="hall" id="hall" required>
-      <option value="">Выберите зал</option>
-      <option value="loft">Лофт — 1800 ₽/ч</option>
-      <option value="cyclorama">Циклорама — 2200 ₽/ч</option>
-      <option value="newyear">Новогодний зал — 2500 ₽/ч</option>
-    </select>
-  </label>
-  <label>Дата <input name="date" id="date" type="date" required></label>
-  <label>Время начала <input name="time" id="time" type="time" required></label>
-  <label>Часов <input name="hours" id="hours" type="number" min="1" max="12" value="1" required></label>
-  <label>Имя <input name="name" required maxlength="200" autocomplete="off"></label>
-  <label>Телефон <input name="phone" type="tel" required maxlength="30" autocomplete="off"></label>
-  <label>Email <input name="email" type="email" required maxlength="200" autocomplete="off"></label>
-  <label><input type="checkbox" name="consent" required> Согласен с <a href="privacy.html">политикой</a></label>
-  <p>Итог: <strong id="total">0 ₽</strong></p>
-  <button type="submit" data-event="cta_click" data-button-name="form_submit" data-page-section="contacts">Забронировать</button>
-  <button type="reset">Новая заявка</button>
-  <p id="form-status" role="status"></p>
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Бронь и контакты — Фотостудия «Кадр 35»</title>
+  <meta name="description" content="Забронируйте зал фотостудии «Кадр 35»: выберите зал, дату, время и число часов. Расчёт стоимости и форма брони.">
+  <meta property="og:title" content="Бронь и контакты — Фотостудия «Кадр 35»">
+  <meta property="og:description" content="Забронируйте зал фотостудии «Кадр 35» онлайн.">
+  <meta property="og:image" content="assets/og.jpg">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 
-  <input type="hidden" name="request_id" id="request_id">
-  <input type="hidden" name="utm_source" id="utm_source">
-  <input type="hidden" name="utm_medium" id="utm_medium">
-  <input type="hidden" name="utm_campaign" id="utm_campaign">
-  <input type="hidden" name="utm_content" id="utm_content">
-  <input type="hidden" name="total_price" id="total_price">
-</form>
-<iframe name="submission-frame" id="submission-frame" hidden></iframe>
-<script src="js/analytics.js" defer></script>
-<script src="js/main.js" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Google Tag GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-T6LQ1XWTRH"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-T6LQ1XWTRH');
+  </script>
+  <script src="js/analytics.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">КАДР 35</a>
+    <nav aria-label="Основная навигация">
+      <a href="index.html">Главная</a>
+      <a href="halls.html">Залы</a>
+      <a href="equipment.html">Оборудование</a>
+      <a href="photographers.html">Фотографы</a>
+      <a href="ideas.html">Идеи</a>
+      <a href="contacts.html" aria-current="page">Бронь</a>
+    </nav>
+  </header>
+
+  <main>
+    <p class="eyebrow">БРОНЬ И КОНТАКТЫ</p>
+    <h1>Забронируйте зал</h1>
+    <p class="lead">Выберите зал, дату, время и число часов — стоимость рассчитается автоматически. В будни с 09:00 до 12:00 действует скидка 20 %.</p>
+
+    <div class="contact-grid">
+      <form id="lead-form" action="ВСТАВИТЬ_URL_EXEC" method="POST" target="submission-frame">
+        <label>Зал
+          <select name="hall" id="hall" required>
+            <option value="">Выберите зал</option>
+            <option value="loft">Лофт — 1800 ₽/ч</option>
+            <option value="cyclorama">Циклорама — 2200 ₽/ч</option>
+            <option value="newyear">Новогодний зал — 2500 ₽/ч</option>
+          </select>
+        </label>
+
+        <label>Дата
+          <input name="date" id="date" type="date" required>
+        </label>
+
+        <label>Время начала
+          <input name="time" id="time" type="time" required>
+        </label>
+
+        <label>Часов
+          <input name="hours" id="hours" type="number" min="1" max="12" value="1" required>
+        </label>
+
+        <label>Имя
+          <input name="name" required maxlength="200" autocomplete="off" placeholder="Иван Тестов">
+        </label>
+
+        <label>Телефон
+          <input name="phone" type="tel" required maxlength="30" autocomplete="off" placeholder="+7 900 000-00-00">
+        </label>
+
+        <label>Email
+          <input name="email" type="email" required maxlength="200" autocomplete="off" placeholder="student@example.com">
+        </label>
+
+        <label class="consent">
+          <input type="checkbox" name="consent" required>
+          Согласен с <a href="privacy.html">политикой конфиденциальности</a>
+        </label>
+
+        <p class="total">Итог: <strong id="total">0 ₽</strong></p>
+
+        <button type="submit" data-event="cta_click" data-button-name="form_submit" data-page-section="contacts">Забронировать</button>
+        <button type="reset">Новая заявка</button>
+        <p id="form-status" role="status"></p>
+
+        <input type="hidden" name="request_id" id="request_id">
+        <input type="hidden" name="utm_source" id="utm_source">
+        <input type="hidden" name="utm_medium" id="utm_medium">
+        <input type="hidden" name="utm_campaign" id="utm_campaign">
+        <input type="hidden" name="utm_content" id="utm_content">
+        <input type="hidden" name="total_price" id="total_price">
+      </form>
+
+      <iframe name="submission-frame" id="submission-frame" title="Ответ приёмника заявок" hidden></iframe>
+
+      <aside class="contacts-aside">
+        <h2>Контакты студии</h2>
+        <p>614 109, г. Новоозёрск, ул. Фабричная, д. 35, лофт «Ткацкий»</p>
+        <p><a href="tel:+79004353535" data-event="contact_click" data-contact-type="phone">+7 (900) 435-35-35</a></p>
+        <p><a href="mailto:book@kadr35.example" data-event="contact_click" data-contact-type="email">book@kadr35.example</a></p>
+        <p>
+          <a href="https://t.me/kadr35_admin" target="_blank" rel="noopener noreferrer" data-event="messenger_click" data-messenger="telegram">Telegram</a> ·
+          <a href="https://wa.me/79004353535" target="_blank" rel="noopener noreferrer" data-event="messenger_click" data-messenger="whatsapp">WhatsApp</a>
+        </p>
+        <p>Ежедневно 09:00–23:00</p>
+        <p>Предоплата 50 % в течение 24 часов после брони.</p>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <span>© Фотостудия «Кадр 35», 2026</span>
+    <span>
+      <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" data-event="social_click" data-network="instagram" data-page-section="footer">Instagram</a> ·
+      <a href="https://vk.com/" target="_blank" rel="noopener noreferrer" data-event="social_click" data-network="vk" data-page-section="footer">ВКонтакте</a> ·
+      <a href="https://t.me/" target="_blank" rel="noopener noreferrer" data-event="social_click" data-network="telegram" data-page-section="footer">Telegram</a>
+    </span>
+  </footer>
+</body>
+</html>

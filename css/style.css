@@ -1,0 +1,58 @@
+:root {
+  --indigo: #3D3D9E;
+  --paper: #F8F6F2;
+  --graphite: #1E1E24;
+  --accent: #F2C14E;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--graphite);
+  font: 17px/1.5 Inter, Arial, sans-serif;
+}
+h1, h2, .brand { font-family: Unbounded, Inter, sans-serif; }
+.site-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 24px; background: var(--graphite); color: #fff;
+}
+.site-header a { color: #fff; text-decoration: none; margin-left: 16px; }
+.site-header nav a[aria-current] { border-bottom: 2px solid var(--accent); }
+.brand { font-weight: 700; font-size: 22px; margin-left: 0; }
+main { max-width: 1080px; margin: 0 auto; padding: 32px 20px; }
+.eyebrow { color: var(--indigo); font-weight: 700; letter-spacing: .08em; }
+.lead { max-width: 720px; }
+.actions { display: flex; gap: 16px; align-items: center; margin: 24px 0; }
+.button {
+  display: inline-block; background: var(--indigo); color: #fff;
+  padding: 14px 22px; border-radius: 6px; text-decoration: none;
+  border: 2px solid var(--graphite); font-weight: 600; min-height: 44px;
+}
+.button:hover { background: #2f2f80; }
+.secondary { color: var(--indigo); }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 28px; }
+.cards article {
+  background: #fff; border: 2px solid var(--graphite); border-radius: 8px; padding: 18px;
+}
+.cards a { color: var(--indigo); }
+form { background: #fff; border: 2px solid var(--graphite); border-radius: 8px; padding: 20px; }
+label { display: block; margin-bottom: 12px; font-weight: 600; }
+input, select {
+  width: 100%; padding: 10px; margin-top: 4px; border: 1px solid #b9b9c6; border-radius: 4px;
+  font: inherit; min-height: 44px;
+}
+button[type="submit"] {
+  background: var(--indigo); color: #fff; border: 2px solid var(--graphite);
+  padding: 12px 20px; border-radius: 6px; min-height: 44px; cursor: pointer; font-weight: 600;
+}
+button[type="reset"] { background: #e6e6f2; border: 1px solid #b9b9c6; padding: 12px 20px; border-radius: 6px; min-height: 44px; }
+#form-status { color: var(--indigo); font-weight: 600; }
+.site-footer {
+  display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  padding: 18px 24px; border-top: 2px solid var(--graphite); font-size: 14px;
+}
+@media (max-width: 700px) {
+  .cards { grid-template-columns: 1fr; }
+  .site-header { flex-wrap: wrap; gap: 8px; }
+  .actions { flex-direction: column; align-items: flex-start; }
+}
